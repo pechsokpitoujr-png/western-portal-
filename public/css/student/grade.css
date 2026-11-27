@@ -1,0 +1,142 @@
+/* ==========================================================
+   STUDENT - ACADEMIC & GRADE CARDS
+   One card per major + term, with one small card per subject.
+   ========================================================== */
+
+.filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+}
+.filter-box { display: flex; flex-direction: column; gap: 6px; }
+.filter-box label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.filter-box .select { min-width: 220px; }
+
+.grade-card { margin-bottom: 18px; overflow: hidden; }
+
+.gc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    border-bottom: 1px solid #EDF0F5;
+}
+.gc-head h3 { font-size: 16px; font-weight: 600; }
+.gc-head p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.gc-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.gc-subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+    padding: 16px;
+}
+
+.subject-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.subject-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(67, 97, 236, .1);
+    transform: translateY(-1px);
+}
+
+.sc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sc-code {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--info-bg);
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .03em;
+}
+.subject-card h4 { font-size: 13px; font-weight: 600; line-height: 1.35; }
+.sc-teacher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: -5px;
+}
+
+.sc-breakdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px 0;
+    border-top: 1px dashed var(--border);
+    border-bottom: 1px dashed var(--border);
+}
+.sc-breakdown div { text-align: center; min-width: 0; }
+.sc-breakdown span {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sc-breakdown b { display: block; font-size: 13px; font-weight: 600; margin-top: 2px; }
+.sc-breakdown .pending { color: var(--text-muted); font-weight: 400; }
+
+.sc-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sc-total { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+.sc-total strong { font-size: 20px; color: var(--text-primary); margin-left: 4px; }
+.sc-total small { font-size: 10px; color: var(--text-muted); }
+.sc-bar {
+    flex: 1;
+    min-width: 50px;
+    height: 6px;
+    border-radius: 999px;
+    background: #EEF1F6;
+    overflow: hidden;
+}
+.sc-bar span { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+.subject-card.is-pending .sc-bar span { background: var(--warning); }
+
+.letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 12px;
+}
+.l-A { background: var(--success-bg); color: #1f8f5a; }
+.l-B { background: var(--info-bg); color: var(--primary); }
+.l-C { background: var(--warning-bg); color: #c96a22; }
+.l-F { background: var(--danger-bg); color: #d02a2a; }
+
+.gc-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    background: #fafbfd;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+.gc-foot strong { color: var(--text-primary); font-size: 15px; margin-left: 6px; }
+.scale { margin-top: 6px; font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+
+@media (max-width: 700px) {
+    .gc-subject-grid { grid-template-columns: 1fr; padding: 12px; }
+    .filter-box, .filter-box .select { width: 100%; }
+    .gc-foot { gap: 16px; }
+}

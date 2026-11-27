@@ -1,0 +1,118 @@
+.muted { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.week-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.week-bar h3 { font-size: 18px; font-weight: 600; }
+.week-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.day-tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+
+.day-tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 4px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s ease;
+}
+
+.day-tab small { font-size: 11px; color: var(--text-muted); }
+.day-tab strong { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+.day-tab span { font-size: 10px; color: var(--text-secondary); }
+.day-tab:hover { border-color: var(--primary); }
+.day-tab.today { border-color: var(--primary); }
+.day-tab.active { background: var(--primary); border-color: var(--primary); }
+.day-tab.active small, .day-tab.active strong, .day-tab.active span { color: #fff; }
+.day-tab .flag { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+
+.day-head { padding: 14px 18px; border-bottom: 1px solid #EDF0F5; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.day-head h3 { font-size: 15px; font-weight: 600; }
+
+.holiday-banner, .cancel-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 18px 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.holiday-banner { background: var(--warning-bg); color: #c96a22; }
+
+.session {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #EDF0F5;
+}
+
+.session:last-child { border-bottom: none; }
+.s-time strong { display: block; font-size: 14px; }
+.s-time small { font-size: 11px; color: var(--text-muted); }
+
+.s-info { display: flex; align-items: center; gap: 12px; min-width: 0; border-left: 4px solid var(--c); padding-left: 12px; }
+.s-info h4 { font-size: 14px; font-weight: 600; }
+.s-info p { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.s-note { font-size: 12px; margin-top: 4px; }
+
+.session.cancelled { background: #fffafa; }
+.session.cancelled .s-time strong, .session.cancelled .s-info h4 { text-decoration: line-through; color: var(--text-muted); }
+.session.cancelled .s-info { border-left-color: var(--danger); }
+.session.cancelled .s-note { color: #d02a2a; }
+.session.holiday { background: #fffaf5; }
+.session.holiday .s-time strong, .session.holiday .s-info h4 { color: var(--text-muted); }
+.session.makeup .s-note { color: #1f8f5a; }
+.session.past { opacity: 0.55; }
+
+.section-title { margin: 26px 0 12px; font-size: 15px; font-weight: 600; }
+
+.week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.wg-col { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; min-height: 110px; }
+.wg-col.today { border-color: var(--primary); }
+.wg-col h5 { font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-align: center; }
+
+.chip {
+    display: block;
+    padding: 5px 7px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    border-left: 3px solid var(--c);
+    background: color-mix(in srgb, var(--c) 12%, #fff);
+    font-size: 10px;
+    line-height: 1.3;
+    color: var(--text-primary);
+}
+
+.chip small { display: block; color: var(--text-secondary); font-size: 9px; }
+.chip.cancelled { background: var(--danger-bg); border-left-color: var(--danger); text-decoration: line-through; color: #b04040; }
+.chip.holiday { background: #f3f4f7; border-left-color: #b9c0cc; text-decoration: line-through; color: var(--text-muted); }
+.wg-empty { font-size: 10px; color: var(--text-muted); text-align: center; padding-top: 6px; }
+
+@media (max-width: 900px) {
+    .week-grid { display: none; }
+    .section-title { display: none; }
+}
+
+@media (max-width: 640px) {
+    .day-tabs { gap: 4px; }
+    .day-tab { padding: 8px 2px; }
+    .day-tab strong { font-size: 15px; }
+    .day-tab span { display: none; }
+    .session { grid-template-columns: 1fr; gap: 8px; }
+}

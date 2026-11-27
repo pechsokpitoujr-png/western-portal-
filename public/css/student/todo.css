@@ -1,0 +1,92 @@
+.add-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 160px 130px auto;
+    gap: 10px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+.todo-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.day-group { margin-bottom: 18px; }
+
+.day-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.day-title small { font-weight: 400; color: var(--text-muted); }
+.day-title.is-today { color: var(--primary); }
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    transition: 0.2s ease;
+}
+
+.todo-item.missed { border-color: #f6b9b9; background: #fffafa; }
+.todo-item.done { background: #fafbfd; }
+
+.check {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: 2px solid #b9c3d4;
+    border-radius: 50%;
+    background: #fff;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.check:hover { border-color: var(--success); }
+.todo-item.done .check { background: var(--success); border-color: var(--success); }
+.todo-item.missed .check { border-color: var(--danger); }
+
+.todo-text { flex: 1; min-width: 0; }
+.todo-text strong { display: block; font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.todo-item.done .todo-text strong { text-decoration: line-through; color: var(--text-muted); }
+.todo-text small { font-size: 11px; color: var(--text-muted); }
+
+.todo-actions { display: flex; align-items: center; gap: 8px; }
+
+.icon-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.icon-btn:hover { background: var(--danger-bg); color: var(--danger); }
+
+@media (max-width: 800px) {
+    .add-form { grid-template-columns: 1fr 1fr; }
+    .add-form #taskTitle { grid-column: 1 / -1; }
+    .add-form button { grid-column: 1 / -1; }
+}

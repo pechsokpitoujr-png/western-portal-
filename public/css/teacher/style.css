@@ -1,0 +1,495 @@
+/* ==========================================================
+   TEACHER PORTAL - ONE SHARED STYLESHEET
+   Sections: 1 Base  2 Sidebar  3 Header  4 Cards  5 Tables
+             6 Buttons/Badges  7 My Class  8 Course / Study Reports  9 Schedule
+             10 Popup (modal)  11 Mobile
+   ========================================================== */
+
+/* ---------- 1. BASE ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Colors live here, so you can change the theme in one place */
+:root {
+    --primary: #4361EC;
+    --sidebar-bg: #14284F;
+    --sidebar-hover: #203358;
+    --background: #FAFAFC;
+    --text-primary: #203358;
+    --text-secondary: #657082;
+    --border: #DFE6EF;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+/* ---------- 2. SIDEBAR ---------- */
+aside {
+    display: flex;
+    flex-direction: column;
+    position: fixed;          /* stays on screen while you scroll */
+    left: 0;
+    top: 0;
+    width: 205px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: white;
+    padding: 20px 13px;
+}
+
+.logo { display: flex; justify-content: center; padding: 4px 8px 24px; }
+.logo img { width: 100%; max-width: 158px; height: 64px; object-fit: contain; }
+
+.list { display: flex; flex-direction: column; gap: 6px; }
+
+.list a {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 12px;
+    color: #E1E7F2;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+.list a i { width: 25px; margin-right: 8px; font-size: 16px; }
+.list a:hover { background: var(--sidebar-hover); }
+.list a.active { background: var(--primary); color: white; }   /* current page */
+
+.logout { margin-top: auto; }
+.logout button {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #3A2024;
+    border: 1px solid #7A3A42;
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.logout button:hover { background: #5A292F; }
+
+/* ---------- 3. HEADER + PAGE LAYOUT ---------- */
+main { margin-left: 205px; min-height: 100vh; }   /* leave room for sidebar */
+
+.header {
+    height: 64px;
+    background: white;
+    border-bottom: 1px solid #EDF0F5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+}
+.header h2 { font-size: 16px; font-weight: 600; }
+.account { font-weight: 500; }
+.account i { color: var(--primary); font-size: 22px; vertical-align: middle; margin-right: 8px; }
+
+.container { padding: 18px 20px; }
+
+/* ---------- 4. CARDS ---------- */
+.infor-cart {                       /* row of 3 summary cards */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 16px;
+}
+.total-cart {
+    background: white;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+.total-cart .icon {
+    width: 54px; height: 54px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-right: 15px;
+    font-size: 22px;
+}
+.students .icon { background: #E1F2EB; color: #35B779; }
+.class .icon    { background: #F0E7FF; color: #8B5CF6; }
+.sub .icon      { background: #FFF0E4; color: #F28C4B; }
+.total-cart h4 { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.total-cart p  { font-size: 26px; font-weight: 600; }
+
+.row2 { display: grid; grid-template-columns: 1.8fr 1fr; gap: 16px; }   /* two big cards */
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    padding: 16px;
+    margin-bottom: 16px;
+    min-width: 0;
+}
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.card-head h3 { font-size: 14px; font-weight: 600; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.mini-item {                        /* one row in "All Classes" */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid #EDF0F5;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.mini-item small { display: block; color: var(--text-secondary); font-size: 11px; }
+
+/* ---------- 5. TABLES ---------- */
+.table-container { overflow-x: auto; }       /* scroll sideways on small screens */
+table { width: 100%; border-collapse: collapse; min-width: 600px; }
+th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: #F6F8FC;
+    padding: 10px;
+}
+td { padding: 10px; border-bottom: 1px solid #EDF0F5; }
+tr:hover td { background: #FBFCFE; }
+
+input, select {
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12px;
+    background: #FAFBFD;
+}
+input:focus, select:focus { outline: none; border-color: var(--primary); }
+.search { width: 240px; }
+.score-input { width: 62px; padding: 0 6px; text-align: center; }
+
+/* ---------- 6. BUTTONS + BADGES ---------- */
+.btn {
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.btn:hover { opacity: 0.9; }
+.btn.light  { background: white; color: var(--text-primary); border: 1px solid var(--border); }
+.btn.danger { background: #E5484D; }
+.btn.small  { height: 30px; padding: 0 10px; }
+
+.action-btn {                       /* little icon buttons: view / edit / delete */
+    width: 30px; height: 30px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+}
+.view-btn { color: var(--primary); }
+.edit-btn { color: #F28C4B; }
+.delete-btn { color: #E5484D; }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+.green  { background: #E1F2EB; color: #1E8E5A; }
+.blue   { background: #E8EEFF; color: var(--primary); }
+.orange { background: #FFF0E4; color: #D9731F; }
+.red    { background: #FDE8E9; color: #C73038; }
+.gray   { background: #EEF0F4; color: var(--text-secondary); }
+
+.note { background: #F6F8FC; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; color: var(--text-secondary); }
+
+/* ---------- 6b. ATTENDANCE ---------- */
+.attendance-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.attendance-stats > div {
+    display: flex; align-items: center; gap: 8px;
+    background: #F6F8FC; border-radius: 8px; padding: 8px 12px;
+}
+.attendance-stats b { font-size: 15px; }
+.status-select { width: 190px; }
+.attendance-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+/* One card per class, with that class's students inside it */
+.attendance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 15px;
+    margin-bottom: 16px;
+}
+.attendance-grid .card { margin-bottom: 0; }
+.attendance-card[data-class-url] { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.attendance-card[data-class-url]:hover { border-color: var(--primary); box-shadow: 0 3px 10px rgba(67, 97, 236, .12); }
+.attendance-card.focused { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(67, 97, 236, .15); }
+.card-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.back-link { display: inline-block; color: var(--primary); text-decoration: none; font-size: 12px; margin-bottom: 6px; }
+.back-link:hover { text-decoration: underline; }
+.attendance-card .card-head { align-items: flex-start; }
+.attendance-card .card-head h3 { font-size: 15px; }
+.attendance-card .sub-text { color: var(--text-secondary); margin-top: 3px; }
+.attendance-stats.compact { gap: 6px; }
+.attendance-stats.compact > div { padding: 5px 8px; gap: 5px; }
+.attendance-stats.compact b { font-size: 13px; }
+.attendance-roster { max-height: 320px; }
+.attendance-roster .roster-student { min-width: 0; }
+.attendance-roster .roster-student b { display: block; font-size: 12px; font-weight: 500; }
+.attendance-roster .roster-student small { display: block; color: var(--text-secondary); font-size: 11px; }
+.attendance-roster .status-select { width: 150px; height: 32px; flex-shrink: 0; }
+.attendance-roster .sub-text { padding: 10px; }
+.rate-cell { min-width: 96px; }
+.rate-cell .progress { height: 6px; margin: 4px 0 0; }
+.rate-cell .progress span { background: var(--success, #35B779); }
+
+/* ---------- 7. MY CLASS ---------- */
+.class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 15px; margin-bottom: 16px; }
+.class-grid .card { margin-bottom: 0; }
+.class-grid h3 { font-size: 14px; }
+.class-grid .sub-text { color: var(--text-secondary); margin-bottom: 10px; }
+.roster { max-height: 130px; overflow-y: auto; border: 1px solid #EDF0F5; border-radius: 8px; margin-bottom: 12px; }
+.roster div { padding: 6px 10px; border-bottom: 1px solid #F3F5F9; display: flex; justify-content: space-between; }
+
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+.tabs button {
+    border: none; background: none;
+    padding: 10px 16px;
+    font-family: inherit; font-size: 13px; font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+.tabs button.on { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-content { display: none; }          /* hidden until its tab is clicked */
+.tab-content.show { display: block; }
+.pe label { margin-right: 14px; cursor: pointer; }
+
+details { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; }
+summary { padding: 12px; cursor: pointer; font-weight: 500; }
+details .table-container { padding: 0 12px 12px; }
+
+/* ---------- 8. COURSE ---------- */
+.course-card h3 { font-size: 14px; }
+.progress { height: 8px; background: #EDF0F5; border-radius: 6px; overflow: hidden; margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; background: var(--primary); }
+.progress.done span { background: #35B779; }
+.course-card .sub-text { color: var(--text-secondary); }
+.course-actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+.course-actions form { display: flex; gap: 6px; align-items: center; }
+.course-actions select { height: 30px; }
+
+/* Weekly lesson log (course cards) */
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 15px; }
+.course-grid .card { margin-bottom: 0; }
+.lesson-block { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.lesson-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.lesson-head b { font-size: 12px; }
+.lesson-form .field { margin-bottom: 8px; }
+.lesson-form .field label { display: block; font-size: 11px; color: var(--text-secondary); margin-bottom: 3px; }
+.lesson-form input, .lesson-form select { width: 100%; }
+.lesson-form .status-field { max-width: 140px; }
+.lesson-form textarea {
+    width: 100%; height: auto; min-height: 54px;
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-family: inherit; font-size: 12px;
+    background: #FAFBFD; line-height: 1.5; resize: vertical;
+}
+.lesson-form textarea:focus { outline: none; border-color: var(--primary); }
+.lesson-tools { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 8px; }
+.next-line { background: #EEF2FF; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+.follow-up { color: #D9731F !important; }
+.lesson-history summary { font-size: 12px; padding: 9px 12px; }
+.lesson-history .mini-item { padding: 7px 9px; }
+.reminder-item .follow-up { margin-top: 3px; }
+
+/* ---------- 8b. STUDY REPORTS ---------- */
+.report-grid { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); }
+.report-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.report-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 6px 18px rgba(67, 97, 236, .12);
+    transform: translateY(-2px);
+}
+.report-latest { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.report-latest > b { font-size: 12px; }
+.report-latest .mini-item { margin: 8px 0 0; }
+.report-open {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 10px; color: var(--primary); font-weight: 500; font-size: 12px;
+}
+.report-hero .progress { margin-top: 4px; }
+.report-section-head { margin-top: 4px; }
+.report-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.report-stats > div { background: #F6F8FC; border-radius: 8px; padding: 8px 12px; min-width: 78px; }
+.report-stats span { display: block; font-size: 11px; color: var(--text-secondary); }
+.report-stats b { font-size: 16px; }
+.report-history summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.report-summary-text small { display: block; color: var(--text-secondary); font-weight: 400; }
+.report-detail { padding: 0 12px 12px; }
+.report-detail > div { margin-bottom: 10px; }
+.report-detail b { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; }
+.report-detail p { white-space: pre-line; font-size: 12px; margin-top: 3px; line-height: 1.6; }
+.report-detail small { color: var(--text-secondary); }
+
+/* ---------- 9. SCHEDULE ---------- */
+.reminder { display: flex; gap: 10px; flex-wrap: wrap; }
+.reminder div { background: #EEF2FF; border-radius: 8px; padding: 10px 14px; }
+.week { min-width: 900px; }
+.week th, .week td { border: 1px solid #EDF0F5; vertical-align: top; width: 12.5%; }
+.week td.slot { background: #F6F8FC; font-weight: 500; }
+.week .today { background: #F4F7FF; }
+.event { background: #EEF2FF; border-left: 3px solid var(--primary); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: 11px; }
+.event b { display: block; font-size: 12px; }
+
+/* ---------- 10. POPUP (MODAL) ---------- */
+.overlay {                          /* dark background behind the popup */
+    display: none;                  /* hidden until JS adds .open */
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 16px;
+}
+.overlay.open { display: flex; }
+.modal { background: white; border-radius: 12px; width: 100%; max-width: 480px; max-height: 90vh; overflow: auto; padding: 22px; }
+.modal h3 { margin-bottom: 14px; font-size: 16px; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+.field input, .field select { width: 100%; }
+.modal-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* ---------- Confirm dialog (logout) ---------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-overlay.show { opacity: 1; visibility: visible; }
+.modal-overlay .modal {
+    width: 350px;
+    max-width: calc(100% - 32px);
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    transform: scale(0.8);
+    transition: transform 0.25s ease;
+}
+.modal-overlay.show .modal { transform: scale(1); }
+.modal-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff3cd;
+}
+.modal-icon i { font-size: 30px; color: #f0ad00; }
+.modal-overlay .modal h2 { margin-bottom: 8px; font-size: 22px; }
+.modal-overlay .modal p { margin-bottom: 25px; color: #777; font-size: 14px; line-height: 1.5; }
+.modal-actions { display: flex; justify-content: center; gap: 12px; }
+.modal-actions button {
+    width: 110px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.modal-actions .no-btn { background: #eeeeee; color: #333; }
+.modal-actions .no-btn:hover { background: #dddddd; }
+.modal-actions .yes-btn { background: #dc3545; color: white; }
+.modal-actions .yes-btn:hover { background: #bb2d3b; }
+
+.info-table td:first-child { color: var(--text-secondary); width: 40%; }
+.info-table { min-width: 0; }
+
+/* ---------- Google Classroom-style class cards (dashboard) ---------- */
+.class-mini { gap: 10px; }
+.mini-class { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.class-dot {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--gc, var(--primary)); color: #fff; font-size: 14px;
+}
+.mini-class > span:last-child { min-width: 0; }
+.mini-class b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.gc-class-grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.gc-class-card.card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.gc-banner {
+    position: relative;
+    padding: 16px 16px 18px;
+    min-height: 110px;
+    color: #fff;
+    background-color: var(--gc, var(--primary));
+    background-image:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.22) 0, rgba(255,255,255,.22) 18%, transparent 18.5%),
+        radial-gradient(circle at 70% 75%, rgba(255,255,255,.14) 0, rgba(255,255,255,.14) 28%, transparent 28.5%),
+        radial-gradient(circle at 15% 85%, rgba(255,255,255,.12) 0, rgba(255,255,255,.12) 22%, transparent 22.5%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(0,0,0,.08));
+}
+.gc-banner-text { position: relative; z-index: 1; padding-right: 46px; }
+.gc-banner-text h3 { font-size: 16px; font-weight: 600; margin: 0 0 4px; color: #fff; line-height: 1.25; }
+.gc-banner-text p { font-size: 12px; margin: 0; opacity: .95; line-height: 1.35; }
+.gc-banner-text p + p { margin-top: 2px; opacity: .85; font-size: 11px; }
+.gc-banner-icon {
+    position: absolute; right: 14px; top: 14px;
+    font-size: 34px; opacity: .28; color: #fff; line-height: 1;
+}
+.gc-card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.gc-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gc-meta .sub-text { color: var(--text-secondary); font-size: 12px; display: flex; align-items: center; gap: 6px; margin: 0; }
+.gc-meta .sub-text i { color: var(--text-secondary); }
+.gc-class-card .attendance-stats.compact { margin-bottom: 0; }
+
+/* ---------- 11. MOBILE ---------- */
+@media (max-width: 900px) {
+    aside { position: static; width: 100%; height: auto; }
+    .list { display: grid; grid-template-columns: repeat(2, 1fr); }
+    main { margin-left: 0; }
+    .infor-cart, .row2 { grid-template-columns: 1fr; }
+    .search { width: 100%; }
+}
